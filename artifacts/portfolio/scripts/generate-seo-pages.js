@@ -119,17 +119,8 @@ for (const page of pages) {
     html,
     /<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i,
     'href',
-    `${siteOrigin}/${page.route}`,
+    `${siteOrigin}/${page.route}/`,
     'canonical link',
-  );
-
-  if (!/<h1\b[^>]*>[\s\S]*?<\/h1>/i.test(html)) {
-    throw new Error(`Could not find an <h1> in the built index.html for /${page.route}.`);
-  }
-
-  html = html.replace(
-    /<h1\b[^>]*>[\s\S]*?<\/h1>/i,
-    `<h1>${escapeHtml(page.h1)}</h1>`,
   );
 
   const pageDir = path.join(outputDir, page.route);
